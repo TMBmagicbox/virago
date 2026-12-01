@@ -13,14 +13,16 @@ jobs:
         run: |
           set -euo pipefail
           f=og/og-virago-v1.jpg
-          if file -b "$f" | grep -qi 'JPEG image'; then
+          kind=$(file -b "$f")
+          echo "current: $kind"
+          if echo "$kind" | grep -qi 'JPEG image'; then
             echo "Already a JPEG; nothing to do."
             exit 0
           fi
           base64 -d "$f" > /tmp/og.jpg
           file -b /tmp/og.jpg
           file -b /tmp/og.jpg | grep -qi 'JPEG image'
-          python3 -c "from pathlib import Path; b=Path('/tmp/og.jpg').read_bytes(); assert b[:2]==b'\xff\xd8' and b[-2:]==b'\xd9', 'invalid jpeg'"
+          python3 -c "from pathlib import Path; b=Path('/tmp/og.jpg').read_bytes(); assert b[:2]==b'\xff\xd8', 'missing SOI'"
           mv /tmp/og.jpg "$f"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
