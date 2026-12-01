@@ -1,0 +1,29 @@
+name: Materialize OG JPEG
+on:
+  push:
+    branches: [feat/share-cover]
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode if the OG file is still base64 text
+        run: |
+          set -euo pipefail
+          f=og/og-virago-v1.jpg
+          if file -b "$f" | grep -qi 'JPEG image'; then
+            echo "Already a JPEG; nothing to do."
+            exit 0
+          fi
+          base64 -d "$f" > /tmp/og.jpg
+          file -b /tmp/og.jpg
+          file -b /tmp/og.jpg | grep -qi 'JPEG image'
+          python3 -c "from pathlib import Path; b=Path('/tmp/og.jpg').read_bytes(); assert b[:2]==b'\xff\xd8' and b[-2:]==b'\xd9', 'invalid jpeg'"
+          mv /tmp/og.jpg "$f"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$f"
+          git commit -m "Agregar imagen binaria de portada para compartir Virago"
+          git push
