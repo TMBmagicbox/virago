@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Virago Beauty Space — Reservas</title>
 <meta name="description" content="Virago Beauty Space — salón de belleza en Andara, Chetumal, Q.R. Cabello, color, extensiones, cejas, maquillaje, manicura y pedicura. Reserva por WhatsApp.">
+<meta property="og:title" content="Virago Beauty Space — Andara, Chetumal">
+<meta property="og:description" content="Virago Beauty Space — salón de belleza en Andara, Chetumal, Q.R. Cabello, color, extensiones, cejas, maquillaje, manicura y pedicura. Reserva por WhatsApp.">
+<meta property="og:image" content="https://virago.beauty/og/og-virago-v1.jpg">
+<meta property="og:image:secure_url" content="https://virago.beauty/og/og-virago-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Virago Beauty Space — Sales hermosa. Sales tú. Salón de belleza en Andara, Chetumal.">
+<meta property="og:url" content="https://virago.beauty/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Virago Beauty Space">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Virago Beauty Space — Andara, Chetumal">
+<meta name="twitter:description" content="Virago Beauty Space — salón de belleza en Andara, Chetumal, Q.R. Cabello, color, extensiones, cejas, maquillaje, manicura y pedicura. Reserva por WhatsApp.">
+<meta name="twitter:image" content="https://virago.beauty/og/og-virago-v1.jpg">
+<meta name="twitter:image:alt" content="Virago Beauty Space — Sales hermosa. Sales tú.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -247,6 +264,114 @@
     .map-wrap{min-height:300px;}
     .footer-top{flex-direction:column;}
   }
+
+  /* ──── COMPARTIR ──── */
+  .btn-share-hero{
+    background:transparent;border:1px solid rgba(255,255,255,0.6);color:#fff;
+    cursor:pointer;font-family:'Poppins',sans-serif;
+  }
+  .btn-share-hero:hover{background:rgba(255,255,255,0.12);}
+  .btn-share-hero svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .vs-fab{
+    /* Encima del botón verde de WhatsApp (60px, bottom/right 26px), sin taparlo */
+    position:fixed;right:30px;bottom:calc(100px + env(safe-area-inset-bottom));
+    z-index:900;width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--ciruela);color:var(--marfil);
+    border:none;cursor:pointer;
+    box-shadow:0 10px 28px rgba(74,46,61,0.35);
+    opacity:0;visibility:hidden;transform:translateY(8px);
+    transition:opacity .3s,visibility .3s,transform .3s,background .3s;
+  }
+  .vs-fab.show{opacity:1;visibility:visible;transform:none;}
+  .vs-fab:hover{background:var(--rosa-terracota);}
+  .vs-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .vs-scrim{
+    position:fixed;inset:0;z-index:1800;
+    background:rgba(34,31,28,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+  }
+  .vs-sheet{
+    position:fixed;left:50%;top:50%;z-index:1801;
+    width:min(430px, calc(100vw - 2rem));max-height:calc(100vh - 2rem);overflow:auto;
+    transform:translate(-50%,-46%) scale(.98);opacity:0;visibility:hidden;
+    transition:opacity .25s,visibility .25s,transform .25s;
+    background:var(--marfil);color:var(--carbon);
+    border-radius:8px;padding:1.15rem 1.15rem 1.2rem;
+    box-shadow:0 24px 60px rgba(74,46,61,0.28);
+  }
+  body.vs-open .vs-scrim{opacity:1;visibility:visible;}
+  body.vs-open .vs-sheet{opacity:1;visibility:visible;transform:translate(-50%,-50%);}
+  body.vs-open{overflow:hidden;}
+  .vs-grab{display:none;}
+  .vs-close{
+    position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--piedra);background:transparent;color:var(--ciruela);
+    font-size:18px;cursor:pointer;line-height:1;
+  }
+  .vs-close:hover{border-color:var(--ciruela);background:var(--hueso);}
+  .vs-card{display:block;border-radius:6px;overflow:hidden;border:1px solid rgba(74,46,61,.12);background:#fff;}
+  .vs-card img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;}
+  .vs-card-txt{padding:.6rem .85rem .7rem;border-top:1px solid rgba(74,46,61,.08);}
+  .vs-card-host{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-terracota);font-weight:600;}
+  .vs-card-title{font-family:'Bodoni Moda',serif;font-size:.95rem;font-weight:500;color:var(--ciruela);margin-top:.15rem;}
+  .vs-sheet h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:1.55rem;margin:1rem 0 .15rem;text-align:center;color:var(--ciruela);}
+  .vs-sub{text-align:center;font-family:'Lora',serif;font-style:italic;font-size:.84rem;color:#5c534d;margin-bottom:.9rem;}
+  .vs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;}
+  .vs-item{
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    padding:.75rem .3rem .65rem;border-radius:8px;
+    border:1px solid rgba(74,46,61,.1);background:#fff;
+    color:var(--carbon);font-family:'Poppins',sans-serif;font-size:.72rem;font-weight:500;
+    cursor:pointer;text-decoration:none;
+    transition:border-color .2s,background .2s,transform .15s;
+  }
+  .vs-item:hover,.vs-item:focus-visible{border-color:var(--rosa-malva);background:var(--hueso);outline:none;}
+  .vs-item:active{transform:scale(.96);}
+  .vs-ico{
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--ciruela);color:var(--marfil);
+  }
+  .vs-ico svg{width:18px;height:18px;fill:currentColor;}
+  .vs-ico svg.st{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .vs-item.copied .vs-ico{background:var(--rosa-terracota);}
+  .vs-link{display:flex;gap:.5rem;margin-top:.85rem;}
+  .vs-link input{
+    flex:1;min-width:0;background:#fff;border:1px solid var(--piedra);border-radius:6px;
+    color:var(--carbon);font-family:'Poppins',sans-serif;font-size:.72rem;padding:.6rem .7rem;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .vs-link input:focus{outline:none;border-color:var(--rosa-terracota);}
+  .vs-more{
+    margin-top:.65rem;width:100%;padding:.75rem;border-radius:6px;
+    border:1px solid var(--ciruela);background:transparent;color:var(--ciruela);
+    font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.08em;
+    text-transform:uppercase;cursor:pointer;
+  }
+  .vs-more:hover{background:var(--ciruela);color:var(--marfil);}
+  .vs-toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));z-index:1900;
+    transform:translate(-50%,10px);padding:.7rem 1.15rem;border-radius:8px;
+    background:var(--ciruela);color:var(--marfil);font-family:'Poppins',sans-serif;font-size:.8rem;
+    opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,transform .25s;
+    box-shadow:0 10px 28px rgba(74,46,61,0.3);
+  }
+  .vs-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+  @media (max-width:600px){
+    .vs-fab{right:28px;bottom:calc(100px + env(safe-area-inset-bottom));width:48px;height:48px;}
+    .vs-sheet{
+      left:0;right:0;top:auto;bottom:0;width:100%;max-height:88vh;
+      border-radius:18px 18px 0 0;transform:translateY(16px);
+      padding:.4rem 1rem calc(1.15rem + env(safe-area-inset-bottom));
+    }
+    body.vs-open .vs-sheet{transform:translateY(0);}
+    .vs-grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--piedra);margin:.35rem auto .7rem;}
+    .vs-close{top:.9rem;background:var(--marfil);}
+    .vs-sheet h3{margin-top:.8rem;font-size:1.35rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .vs-fab,.vs-sheet,.vs-scrim,.vs-toast{transition:none;}
+  }
 </style>
 </head>
 <body>
@@ -283,6 +408,10 @@
         Reservar por WhatsApp
       </a>
       <a class="btn btn-outline" href="#servicios">Ver servicios</a>
+      <button type="button" class="btn btn-share-hero" data-share-open aria-haspopup="dialog" aria-controls="viragoShare">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 007.5 20h9a1.5 1.5 0 001.5-1.5V12"/></svg>
+        Compartir
+      </button>
     </div>
   </div>
   <div class="slide-dots">
@@ -489,6 +618,132 @@
       }
     });
   }
+</script>
+
+<!-- Compartir Virago Beauty Space -->
+<button type="button" class="vs-fab" id="viragoShareFab" data-share-open aria-label="Compartir Virago Beauty Space" aria-haspopup="dialog" aria-controls="viragoShare">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 007.5 20h9a1.5 1.5 0 001.5-1.5V12"/></svg>
+</button>
+<div class="vs-scrim" id="viragoShareScrim" aria-hidden="true"></div>
+<div class="vs-sheet" id="viragoShare" role="dialog" aria-modal="true" aria-labelledby="viragoShareTtl" aria-hidden="true">
+  <div class="vs-grab" aria-hidden="true"></div>
+  <button type="button" class="vs-close" id="viragoShareClose" aria-label="Cerrar">×</button>
+  <div class="vs-card" aria-hidden="true">
+    <img src="/og/og-virago-v1.jpg" alt="" decoding="sync" loading="eager" fetchpriority="high" width="1200" height="630">
+    <div class="vs-card-txt">
+      <div class="vs-card-host">virago.beauty</div>
+      <div class="vs-card-title">Virago Beauty Space — Andara, Chetumal</div>
+    </div>
+  </div>
+  <h3 id="viragoShareTtl">Comparte Virago</h3>
+  <p class="vs-sub">Sales hermosa. Sales tú.</p>
+  <div class="vs-grid">
+    <a class="vs-item" data-net="whatsapp" href="#" target="_blank" rel="noopener">
+      <span class="vs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 004.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.02h-.01a8.1 8.1 0 01-4.14-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.13 8.13 0 01-1.24-4.29c0-4.5 3.66-8.16 8.18-8.16 2.18 0 4.23.85 5.78 2.4a8.1 8.1 0 012.4 5.77c0 4.5-3.67 8.16-8.18 8.16zm4.48-6.12c-.24-.12-1.44-.71-1.67-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42-.14-.01-.31-.01-.47-.01-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.04 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.19 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.44-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg></span>
+      <span class="vs-lbl">WhatsApp</span>
+    </a>
+    <a class="vs-item" data-net="facebook" href="#" target="_blank" rel="noopener">
+      <span class="vs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4V10c0-.6.4-1 1-1z"/></svg></span>
+      <span class="vs-lbl">Facebook</span>
+    </a>
+    <a class="vs-item" data-net="x" href="#" target="_blank" rel="noopener">
+      <span class="vs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.832l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+      <span class="vs-lbl">X</span>
+    </a>
+    <a class="vs-item" data-net="telegram" href="#" target="_blank" rel="noopener">
+      <span class="vs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47l-.37 5.2c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.53 1.63.25 1.88-.88l3.41-16.05c.3-1.41-.51-1.96-1.44-1.62L2.26 9.73c-1.36.53-1.34 1.28-.23 1.62l5.37 1.68L18.1 6.54c.67-.41 1.28-.19.78.22z"/></svg></span>
+      <span class="vs-lbl">Telegram</span>
+    </a>
+    <a class="vs-item" data-net="linkedin" href="#" target="_blank" rel="noopener">
+      <span class="vs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22 0H2C.9 0 0 .9 0 2v20c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2z"/></svg></span>
+      <span class="vs-lbl">LinkedIn</span>
+    </a>
+    <button type="button" class="vs-item" data-net="copy">
+      <span class="vs-ico"><svg viewBox="0 0 24 24" class="st" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span>
+      <span class="vs-lbl">Copiar link</span>
+    </button>
+  </div>
+  <div class="vs-link"><input type="text" id="viragoShareUrl" readonly aria-label="Link para compartir" value="https://virago.beauty/"></div>
+  <button type="button" class="vs-more" id="viragoShareMore" hidden>Más opciones…</button>
+</div>
+<div class="vs-toast" id="viragoShareToast" role="status" aria-live="polite"></div>
+<script>
+/* Compartir Virago: cada red lleva ?utm_source=<red>&utm_medium=share */
+(function () {
+  var BASE = 'https://virago.beauty/';
+  var TITLE = 'Virago Beauty Space — Andara, Chetumal';
+  var TEXT = 'Virago Beauty Space — Sales hermosa. Sales tú. Un espacio de belleza en Andara, Chetumal.';
+  var sheet = document.getElementById('viragoShare'), scrim = document.getElementById('viragoShareScrim');
+  var fab = document.getElementById('viragoShareFab'), toast = document.getElementById('viragoShareToast');
+  var more = document.getElementById('viragoShareMore'), urlBox = document.getElementById('viragoShareUrl');
+  if (!sheet) return;
+  var lastFocus = null, toastT = null;
+  function u(net) { return BASE + '?utm_source=' + encodeURIComponent(net) + '&utm_medium=share'; }
+  var E = encodeURIComponent;
+  var links = {
+    whatsapp: function () { return 'https://wa.me/?text=' + E(TEXT + ' ' + u('whatsapp')); },
+    facebook: function () { return 'https://www.facebook.com/sharer/sharer.php?u=' + E(u('facebook')); },
+    x:        function () { return 'https://twitter.com/intent/tweet?text=' + E(TEXT) + '&url=' + E(u('x')); },
+    telegram: function () { return 'https://t.me/share/url?url=' + E(u('telegram')) + '&text=' + E(TEXT); },
+    linkedin: function () { return 'https://www.linkedin.com/sharing/share-offsite/?url=' + E(u('linkedin')); }
+  };
+  sheet.querySelectorAll('a.vs-item').forEach(function (a) { var f = links[a.getAttribute('data-net')]; if (f) a.href = f(); });
+  urlBox.value = u('link');
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('show'); }, 2200); }
+  function openSheet(e) {
+    lastFocus = (e && e.currentTarget) || document.activeElement;
+    sheet.setAttribute('aria-hidden', 'false'); scrim.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('vs-open');
+    document.querySelectorAll('[data-share-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+    setTimeout(function () { var f = sheet.querySelector('.vs-item'); if (f) f.focus({ preventScroll: true }); }, 60);
+  }
+  function closeSheet() {
+    if (!document.body.classList.contains('vs-open')) return;
+    document.body.classList.remove('vs-open');
+    sheet.setAttribute('aria-hidden', 'true'); scrim.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('[data-share-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-share-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); b.addEventListener('click', openSheet); });
+  document.getElementById('viragoShareClose').addEventListener('click', closeSheet);
+  scrim.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) {
+    if (!document.body.classList.contains('vs-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key === 'Tab') {
+      var f = [].slice.call(sheet.querySelectorAll('a[href],button:not([hidden]),input')).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  sheet.querySelectorAll('a.vs-item').forEach(function (a) { a.addEventListener('click', function () { setTimeout(closeSheet, 300); }); });
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, bad) {
+      try { urlBox.value = text; urlBox.focus(); urlBox.select(); document.execCommand('copy') ? ok() : bad(); } catch (err) { bad(err); }
+    });
+  }
+  var copyBtn = sheet.querySelector('[data-net="copy"]');
+  copyBtn.addEventListener('click', function () {
+    var lbl = copyBtn.querySelector('.vs-lbl');
+    copy(u('link')).then(function () {
+      copyBtn.classList.add('copied'); lbl.textContent = '¡Copiado!'; say('Link copiado');
+      setTimeout(function () { copyBtn.classList.remove('copied'); lbl.textContent = 'Copiar link'; }, 1800);
+    }, function () { urlBox.focus(); urlBox.select(); say('Copia el link de abajo'); });
+  });
+  urlBox.addEventListener('focus', function () { urlBox.select(); });
+  if (navigator.share) {
+    more.hidden = false;
+    more.addEventListener('click', function () {
+      navigator.share({ title: TITLE, text: TEXT, url: u('share') }).then(closeSheet).catch(function () {});
+    });
+  }
+  var hero = document.getElementById('top');
+  function onScroll() { var lim = hero ? hero.offsetHeight * 0.7 : 400; fab.classList.toggle('show', window.scrollY > lim); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
 </script>
 
 </body>
